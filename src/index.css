@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
+
+@theme {
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+  --color-violett: #5b2a5e;
+  --color-violett-dunkel: #44204a;
+  --color-violett-hell: #f1e8f2;
+  --color-gold: #e8a33d;
+  --color-gold-hell: #fcf1df;
+  --color-gold-dunkel: #80520a;
+  --color-tinte: #2a2130;
+  --color-grau: #685f70;
+  --color-linie: #e3dce6;
+  --color-grund: #f7f5f8;
+  --color-gruen: #1f6b45;
+  --color-gruen-hell: #e4f3ea;
+  --color-rot: #a8283a;
+  --color-rot-hell: #fbe9eb;
+}
+
+@layer base {
+  html {
+    background: var(--color-grund);
+    color: var(--color-tinte);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-variant-numeric: tabular-nums;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violett);
+    outline-offset: 2px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* 16px Schrift verhindert den Zoom beim Antippen auf dem iPhone */
+  .eingabe {
+    @apply block min-h-11 w-full min-w-0 rounded-lg border border-linie bg-white px-3 py-2 text-base text-tinte placeholder:text-grau/70 disabled:bg-grund disabled:text-grau aria-invalid:border-rot;
+  }
+  .eingabe:focus {
+    outline: 2px solid var(--color-violett);
+    outline-offset: -1px;
+  }
+  textarea.eingabe {
+    field-sizing: content;
+    resize: none;
+  }
+  .karte {
+    @apply rounded-xl border border-linie bg-white;
+  }
+
+  /* Position im Offerten-Editor: Karte auf dem Handy, Tabellenzeile auf breiten Anzeigen */
+  .position {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    align-items: start;
+    grid-template-columns: 2.25rem repeat(4, minmax(0, 1fr)) 2.75rem;
+    grid-template-areas:
+      'griff text text text text weg'
+      'menge menge einheit einheit preis preis'
+      'typ typ typ typ total total';
+  }
+  .position-titel {
+    display: none;
+  }
+  @media (min-width: 72rem) {
+    .position,
+    .position-titel {
+      display: grid;
+      align-items: start;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      grid-template-columns: 2.25rem minmax(12rem, 1fr) 5.5rem 7rem 6.5rem 10.5rem 7rem 2.75rem;
+      grid-template-areas: 'griff text menge einheit preis typ total weg';
+    }
+    .position .feldname {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+dialog::backdrop {
+  background: rgb(42 33 48 / 0.45);
+}
