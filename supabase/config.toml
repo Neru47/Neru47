@@ -1,0 +1,13 @@
+# Konfiguration für die lokale Entwicklung mit der Supabase CLI (supabase start)
+project_id = "fiman-crm"
+
+[db]
+major_version = 17
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:4173"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
